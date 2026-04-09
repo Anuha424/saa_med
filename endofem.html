@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ENDOFEM PRO® — Официальная инструкция</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --peach: #FFDAB9;
+            --peach-dark: #FFB6A3;
+            --accent: #87CEEB;
+            --text: #333;
+            --bg: #fdfbfb;
+            --gradient: linear-gradient(135deg, #FFDAB9 0%, #FFB6A3 100%);
+        }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+        }
+
+        /* Шапка навигации */
+        .nav-header {
+            background: white;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+        }
+        .back-btn {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: 0.3s;
+        }
+        .back-btn:hover { color: var(--peach-dark); }
+        
+        .contact-btn {
+            background: var(--gradient);
+            color: white;
+            padding: 10px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.85rem;
+            box-shadow: 0 5px 15px rgba(255, 182, 163, 0.4);
+        }
+
+        .lang-group { display: flex; gap: 8px; }
+        .l-btn {
+            border: 1px solid #eee;
+            background: white;
+            padding: 6px 12px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 0.7rem;
+            transition: 0.3s;
+        }
+        .l-btn.active { background: var(--text); color: white; border-color: var(--text); }
+
+        /* Контент */
+        .container { max-width: 900px; margin: 40px auto; padding: 0 20px; }
+        
+        .main-card {
+            background: white;
+            padding: 60px;
+            border-radius: 40px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.04);
+        }
+
+        .header-info { text-align: center; margin-bottom: 50px; }
+        .header-info img { width: 280px; margin-bottom: 30px; }
+        .header-info h1 { font-size: 2.5rem; margin-bottom: 10px; color: #000; }
+        .header-info .tagline { color: var(--peach-dark); font-weight: 600; letter-spacing: 1px; }
+
+        .section { margin-bottom: 45px; }
+        .section h2 { 
+            font-size: 1.4rem; 
+            margin-bottom: 20px; 
+            display: flex; 
+            align-items: center; 
+            gap: 15px; 
+            color: #000;
+        }
+        .section h2 i { color: var(--peach-dark); }
+
+        .desc-text { font-size: 1.05rem; color: #555; margin-bottom: 20px; }
+
+        /* Стили таблицы */
+        .table-container { overflow-x: auto; margin: 25px 0; border-radius: 15px; border: 1px solid #f0f0f0; }
+        table { width: 100%; border-collapse: collapse; background: #fff; }
+        th { background: #fafafa; padding: 18px; text-align: left; font-size: 0.9rem; color: #888; }
+        td { padding: 18px; border-top: 1px solid #f6f6f6; font-size: 0.95rem; vertical-align: top; }
+        td strong { color: var(--peach-dark); }
+
+        /* Список преимуществ */
+        .grid-features { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px; }
+        .feature-item { background: #fffaf8; padding: 20px; border-radius: 20px; border: 1px solid #fff0eb; }
+        .feature-item h4 { margin-bottom: 8px; color: var(--peach-dark); }
+
+        /* Списки показаний */
+        .usage-box { 
+            background: #fcfcfc; 
+            padding: 30px; 
+            border-radius: 25px; 
+            border: 1px dashed #ddd;
+            margin-top: 20px;
+        }
+        .usage-title { font-weight: 700; margin-bottom: 15px; display: flex; align-items: center; gap: 10px; }
+        .list-li { margin-bottom: 12px; display: flex; gap: 12px; font-size: 0.95rem; }
+        .list-li i { color: var(--peach-dark); font-size: 0.8rem; margin-top: 6px; }
+
+        .important-note {
+            background: #fff9f0;
+            border-left: 5px solid #ffcc80;
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .main-card { padding: 30px 20px; }
+            .grid-features { grid-template-columns: 1fr; }
+            .header-info h1 { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="nav-header">
+        <a href="./lekars.html" class="back-btn"><i class="fa-solid fa-chevron-left"></i> <span data-i18n="back">Вернуться</span></a>
+        
+        <div class="lang-group">
+            <button class="l-btn active" onclick="changeLang('ru')">RU</button>
+            <button class="l-btn" onclick="changeLang('en')">EN</button>
+            <button class="l-btn" onclick="changeLang('uz')">UZ</button>
+        </div>
+
+        <a href="https://t.me/SAA_support" class="contact-btn" data-i18n="contact">Связаться</a>
+    </nav>
+
+    <div class="container">
+        <div class="main-card">
+            
+            <header class="header-info">
+                <img src="./images/Endofem Pro.mockup.png" alt="Endofem Pro">
+                <h1>ENDOFEM PRO®</h1>
+                <p class="tagline" data-i18n="motto">Природная забота о здоровье органов малого таза [cite: 1]</p>
+            </header>
+
+            <section class="section">
+                <h2 data-i18n="h_desc"><i class="fa-solid fa-circle-info"></i> О препарате</h2>
+                <p class="desc-text" data-i18n="p_desc_1">Комплексная локальная поддержка для женщин и мужчин в форме суппозиториев. Максимальная польза активных веществ без нагрузки на желудочно-кишечный тракт[cite: 2].</p>
+                <p class="desc-text" data-i18n="p_desc_2">Наша формула объединяет мощные природные антиоксиданты и растительные экстракты, которые работают синергично: снимают воспаление, укрепляют местный иммунитет и поддерживают правильное обновление клеток[cite: 4].</p>
+            </section>
+
+            <section class="section">
+                <h2 data-i18n="h_why"><i class="fa-solid fa-star"></i> Почему выбирают Endofem Pro®? [cite: 5]</h2>
+                <div class="grid-features">
+                    <div class="feature-item">
+                        <h4 data-i18n="f1_t">Локальное действие [cite: 6]</h4>
+                        <p data-i18n="f1_d">Вещества доставляются прямо к очагу проблемы, минуя печень и желудок[cite: 6].</p>
+                    </div>
+                    <div class="feature-item">
+                        <h4 data-i18n="f2_t">Высокая биодоступность [cite: 7]</h4>
+                        <p data-i18n="f2_d">Обеспечивает быстрый эффект за счет быстрого всасывания[cite: 7].</p>
+                    </div>
+                    <div class="feature-item">
+                        <h4 data-i18n="f3_t">Натуральность [cite: 8]</h4>
+                        <p data-i18n="f3_d">В составе нет агрессивной химии. Только проверенные компоненты[cite: 8].</p>
+                    </div>
+                    <div class="feature-item">
+                        <h4 data-i18n="f4_t">Комплексный подход [cite: 10]</h4>
+                        <p data-i18n="f4_d">Работает на клеточном уровне, борясь с причинами воспалений[cite: 10].</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section">
+                <h2 data-i18n="h_comp"><i class="fa-solid fa-flask-vial"></i> Активные компоненты [cite: 11]</h2>
+                <div class="table-container">
+                    <table id="comp-table">
+                        <thead>
+                            <tr>
+                                <th data-i18n="th_name">Компонент </th>
+                                <th data-i18n="th_dose">Дозировка </th>
+                                <th data-i18n="th_work">Как это работает </th>
+                            </tr>
+                        </thead>
+                        <tbody id="table-body">
+                            </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="section">
+                <h2 data-i18n="h_help"><i class="fa-solid fa-hand-holding-medical"></i> Кому поможет Endofem Pro®? [cite: 14]</h2>
+                
+                <div class="usage-box">
+                    <div class="usage-title" style="color: #e91e63;"><i class="fa-solid fa-venus"></i> <span data-i18n="for_w">Для женщин (в гинекологии) [cite: 16]</span></div>
+                    <div id="w-list"></div>
+                </div>
+
+                <div class="usage-box" style="margin-top: 25px;">
+                    <div class="usage-title" style="color: #2196f3;"><i class="fa-solid fa-mars"></i> <span data-i18n="for_m">Для мужчин (в урологии) [cite: 22]</span></div>
+                    <div id="m-list"></div>
+                </div>
+            </section>
+
+            <section class="section">
+                <h2 data-i18n="h_use"><i class="fa-solid fa-calendar-check"></i> Как применять [cite: 27]</h2>
+                <div class="list-li"><i class="fa-solid fa-check"></i> <span data-i18n="u1"><strong>Дозировка:</strong> 1 суппозиторий 1 раз в сутки[cite: 29].</span></div>
+                <div class="list-li"><i class="fa-solid fa-check"></i> <span data-i18n="u2"><strong>Время:</strong> рекомендуется перед сном[cite: 30].</span></div>
+                <div class="list-li"><i class="fa-solid fa-check"></i> <span data-i18n="u3"><strong>Курс:</strong> от 10 до 30 дней в зависимости от состояния[cite: 31].</span></div>
+            </section>
+
+            <div class="important-note">
+                <p data-i18n="warning"><strong>Важно:</strong> Endofem Pro® является средством комплексной поддержки. Перед применением рекомендуем проконсультироваться с вашим лечащим врачом[cite: 32].</p>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        const content = {
+            ru: {
+                back: 'Вернуться', contact: 'Связаться',
+                motto: 'Природная забота о здоровье органов малого таза [cite: 1]',
+                h_desc: 'О препарате',
+                p_desc_1: 'Комплексная локальная поддержка для женщин и мужчин в форме суппозиториев. Максимальная польза активных веществ без нагрузки на желудочно-кишечный тракт[cite: 2].',
+                p_desc_2: 'Наша формула объединяет мощные природные антиоксиданты и растительные экстракты, которые работают синергично[cite: 4].',
+                h_why: 'Почему выбирают Endofem Pro®?',
+                f1_t: 'Локальное действие', f1_d: 'Доставка прямо к очагу проблемы, минуя печень[cite: 6].',
+                f2_t: 'Биодоступность', f2_d: 'Гарантирует быстрый эффект и всасывание[cite: 7].',
+                f3_t: 'Натуральность', f3_d: 'Только проверенные природные компоненты[cite: 8].',
+                f4_t: 'Клеточный уровень', f4_d: 'Борется с причинами тканевых изменений[cite: 10].',
+                h_comp: 'Активные компоненты', th_name: 'Компонент', th_dose: 'Доза', th_work: 'Действие',
+                h_help: 'Кому поможет?', for_w: 'Для женщин (Гинекология)', for_m: 'Для мужчин (Урология)',
+                h_use: 'Как применять', u1: 'Дозировка: 1 суппозиторий в сутки.', u2: 'Время: перед сном, после гигиены.', u3: 'Курс: от 10 до 30 дней.',
+                warning: '<strong>Важно:</strong> Перед применением проконсультируйтесь с врачом.',
+                table: [
+                    ['Индол-3-карбинол', '200 мг', 'Регулирует баланс эстрогенов, защищает от патологий.'],
+                    ['Эпигаллокатехин (EGCG)', '50 мг', 'Антиоксидант из зеленого чая. Блокирует воспаление.'],
+                    ['Экстракт Кыст аль-Хинди', '100 мг', 'Сильное антимикробное действие и местный иммунитет.'],
+                    ['Масло черного тмина', '100 мг', 'Снимает отек, ускоряет регенерацию слизистых.'],
+                    ['Прополис', '100 мг', 'Природный антисептик. Ускоряет заживление.']
+                ],
+                w_li: ['Хронические воспаления (эндометрит, аднексит) [cite: 18]', 'Гормонозависимые изменения (эндометриоз) [cite: 19]', 'ВПЧ-ассоциированные состояния [cite: 20]', 'Восстановление после операций [cite: 21]'],
+                m_li: ['Хронический простатит (снятие отека) [cite: 23]', 'Аденома I-II стадии [cite: 24]', 'Застойные процессы в малом тазу [cite: 25]', 'Мужское репродуктивное здоровье [cite: 26]']
+            },
+            uz: {
+                back: 'Orqaga', contact: 'Bog\'lanish',
+                motto: 'Kichik tos a\'zolari salomatligi haqida tabiiy g\'amxo\'rlik [cite: 1]',
+                h_desc: 'Preparat haqida',
+                p_desc_1: 'Ayollar va erkaklar uchun suppozitoriy shaklidagi kompleks mahalliy yordam. Oshqozon-ichak traktiga yuklamasiz maksimal foyda[cite: 2].',
+                p_desc_2: 'Bizning formulamiz kuchli tabiiy antioksidantlar va o\'simlik ekstraktlarini birlashtiradi[cite: 4].',
+                h_why: 'Nega Endofem Pro® ni tanlashadi?',
+                f1_t: 'Mahalliy ta\'sir', f1_d: 'Jigar va oshqozonni chetlab o\'tib, to\'g\'ridan-to\'g\'ri ta\'sir qiladi[cite: 6].',
+                f2_t: 'Biomavjudlik', f2_d: 'Yuqori biomavjudlik va tezkor effektni kafolatlaydi[cite: 7].',
+                f3_t: 'Tabiiylik', f3_d: 'Tarkibida agressiv kimyo yo\'q. Faqat tabiiy komponentlar[cite: 8].',
+                f4_t: 'Hujayra darajasi', f4_d: 'Yallig\'lanish sabablari bilan hujayra darajasida kurashadi[cite: 10].',
+                h_comp: 'Faol komponentlar', th_name: 'Komponent', th_dose: 'Daza', th_work: 'Ta\'siri',
+                h_help: 'Kimga yordam beradi?', for_w: 'Ayollar uchun (Ginekologiya)', for_m: 'Erkaklar uchun (Urologiya)',
+                h_use: 'Qo\'llash usuli', u1: 'Dozalash: kuniga 1 ta suppozitoriy.', u2: 'Vaqti: uyqudan oldin, gigiyenadan so\'ng.', u3: 'Kurs: holatga qarab 10 kundan 30 kungacha.',
+                warning: '<strong>Muhim:</strong> Ishlatishdan oldin shifokoringiz bilan maslahatlashing.',
+                table: [
+                    ['Indol-3-karbinol', '200 mg', 'Estrogenlar muvozanatini tartibga soladi.'],
+                    ['Epigallokatexin (EGCG)', '50 mg', 'Yallig\'lanish jarayonlarini bloklaydi.'],
+                    ['Qist al-Hindi ekstrakti', '100 mg', 'Kuchli mikroblarga qarshi ta\'sirga ega.'],
+                    ['Qora sedana yog\'i', '100 mg', 'Shishni qaytaradi, shilliq pardalarni tiklaydi.'],
+                    ['Propolis', '100 mg', 'Tabiiy antiseptik. Mikro jarohatlarni davolaydi.']
+                ],
+                w_li: ['Surunkali yallig\'lanishlar (endometrit, adneksit) [cite: 18]', 'Gormonlarga bog\'liq o\'zgarishlar (endometrioz) [cite: 19]', 'VPCH bilan bog\'liq holatlar [cite: 20]', 'Operatsiyadan keyingi tiklanish [cite: 21]'],
+                m_li: ['Surunkali prostatit (shishni qaytarish) [cite: 23]', 'Adenoma I-II bosqichi [cite: 24]', 'Kichik tos a\'zolaridagi dimlanishlar [cite: 25]', 'Erkaklar reproduktiv salomatligi [cite: 26]']
+            },
+            en: {
+                back: 'Return', contact: 'Contact',
+                motto: 'Natural care for pelvic health [cite: 1]',
+                h_desc: 'About product',
+                p_desc_1: 'Complex local support for women and men in suppository form. Maximum benefit without GI load[cite: 2].',
+                p_desc_2: 'Our formula combines powerful natural antioxidants and plant extracts[cite: 4].',
+                h_why: 'Why choose Endofem Pro®?',
+                f1_t: 'Local action', f1_d: 'Delivers active substances directly to the problem area[cite: 6].',
+                f2_t: 'Bioavailability', f2_d: 'Guarantees fast effect and absorption[cite: 7].',
+                f3_t: 'Naturalness', f3_d: 'No aggressive chemicals. Proven natural components[cite: 8].',
+                f4_t: 'Cellular level', f4_d: 'Works at the cellular level against inflammation[cite: 10].',
+                h_comp: 'Active components', th_name: 'Component', th_dose: 'Dosage', th_work: 'Action',
+                h_help: 'Who it helps?', for_w: 'For Women (Gynecology)', for_m: 'For Men (Urology)',
+                h_use: 'Application', u1: 'Dosage: 1 suppository daily.', u2: 'Time: recommended before sleep.', u3: 'Course: 10 to 30 days depending on state.',
+                warning: '<strong>Important:</strong> Consult your doctor before use.',
+                table: [
+                    ['Indole-3-carbinol', '200 mg', 'Regulates estrogen balance.'],
+                    ['Epigallocatechin (EGCG)', '50 mg', 'Powerful antioxidant from green tea.'],
+                    ['Qust al-Hindi extract', '100 mg', 'Strong antimicrobial action.'],
+                    ['Black cumin oil', '100 mg', 'Reduces swelling, accelerates regeneration.'],
+                    ['Propolis', '100 mg', 'Natural antiseptic. Heals micro-damages.']
+                ],
+                w_li: ['Chronic inflammation (endometritis, adnexitis) [cite: 18]', 'Hormone-dependent changes (endometriosis) [cite: 19]', 'HPV-associated conditions [cite: 20]', 'Post-surgery recovery [cite: 21]'],
+                m_li: ['Chronic prostatitis (swelling relief) [cite: 23]', 'Prostate adenoma (stage I-II) [cite: 24]', 'Pelvic congestion processes [cite: 25]', 'Male reproductive health [cite: 26]']
+            }
+        };
+
+        function changeLang(lang) {
+            document.querySelectorAll('.l-btn').forEach(b => b.classList.toggle('active', b.innerText.toLowerCase() === lang));
+            const data = content[lang];
+            
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.dataset.i18n;
+                if(data[key]) el.innerHTML = data[key];
+            });
+
+            const tbody = document.getElementById('table-body');
+            tbody.innerHTML = data.table.map(row => `<tr><td><strong>${row[0]}</strong></td><td>${row[1]}</td><td>${row[2]}</td></tr>`).join('');
+
+            const renderL = (id, items) => {
+                document.getElementById(id).innerHTML = items.map(i => `<div class="list-li"><i class="fa-solid fa-caret-right"></i><span>${i}</span></div>`).join('');
+            };
+            renderL('w-list', data.w_li);
+            renderL('m-list', data.m_li);
+        }
+
+        changeLang('ru');
+    </script>
+</body>
+</html>

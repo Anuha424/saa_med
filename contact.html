@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SAA — Связаться с нами</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    /* ─── THEME VARIABLES ─── */
+    :root,
+    [data-theme="light"] {
+      --peach: #FFCBA4;
+      --peach-light: #FFE8D6;
+      --peach-deep: #F4A97F;
+      --peach-blush: #FAEAE0;
+      --cream: #FFF8F2;
+      --white: #FFFFFF;
+      --text-dark: #3A2A20;
+      --text-mid: #7A5A48;
+      --text-light: #C9A090;
+      --gold: #D4A97A;
+      --nav-bg: rgba(255,248,242,.88);
+      --nav-border: rgba(212,169,122,.18);
+      --card-bg: #FFFFFF;
+      --input-bg: var(--peach-blush);
+      --input-border: rgba(212,169,122,.25);
+      --footer-bg: #3A2A20;
+      --method-card-bg: var(--peach-blush);
+      --faq-section-bg: var(--white);
+    }
+    [data-theme="dark"] {
+      --peach: #FFCBA4;
+      --peach-light: #3a2510;
+      --peach-deep: #F4A97F;
+      --peach-blush: #2a1c12;
+      --cream: #1a110a;
+      --white: #241810;
+      --text-dark: #f0e4d8;
+      --text-mid: #c9a990;
+      --text-light: #8a6a58;
+      --gold: #D4A97A;
+      --nav-bg: rgba(26,17,10,.92);
+      --nav-border: rgba(212,169,122,.15);
+      --card-bg: #241810;
+      --input-bg: rgba(40,25,15,.7);
+      --input-border: rgba(212,169,122,.2);
+      --footer-bg: #110b06;
+      --method-card-bg: #2a1c12;
+      --faq-section-bg: #241810;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Jost', sans-serif;
+      background: var(--cream);
+      color: var(--text-dark);
+      overflow-x: hidden;
+      min-height: 100vh;
+      transition: background .4s, color .4s;
+    }
+    *, *::before, *::after { cursor: none !important; }
+    #cursor {
+      position: fixed; top: 0; left: 0; z-index: 9999;
+      width: 18px; height: 18px;
+      background: var(--peach-deep); border-radius: 50%;
+      pointer-events: none; transform: translate(-50%, -50%);
+      transition: transform .15s ease, width .2s, height .2s, background .2s;
+      mix-blend-mode: multiply;
+    }
+    #cursor.big { width: 42px; height: 42px; background: var(--peach); }
+    [data-theme="dark"] #cursor { mix-blend-mode: screen; }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 60px;
+      background: var(--nav-bg); backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--nav-border);
+      transition: background .4s, border-color .4s;
+    }
+    .logo {
+      font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 600;
+      color: var(--text-dark); letter-spacing: .12em; text-decoration: none;
+      transition: color .4s;
+    }
+    .logo span { color: var(--peach-deep); }
+
+    .nav-right { display: flex; align-items: center; gap: 20px; }
+
+    .back-btn {
+      display: flex; align-items: center; gap: 8px;
+      font-size: .8rem; letter-spacing: .12em; text-transform: uppercase;
+      color: var(--text-mid); text-decoration: none; transition: color .2s;
+    }
+    .back-btn:hover { color: var(--peach-deep); }
+
+    /* ── THEME TOGGLE ── */
+    .theme-toggle {
+      position: relative; width: 54px; height: 28px;
+    }
+    .theme-toggle input { opacity: 0; width: 0; height: 0; position: absolute; }
+    .theme-slider {
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, #c8e6ff 0%, #87ceeb 100%);
+      border-radius: 28px;
+      transition: all .4s cubic-bezier(.34,1.56,.64,1);
+      box-shadow: inset 0 2px 6px rgba(0,0,0,.1), 0 2px 8px rgba(0,0,0,.08);
+      overflow: hidden;
+    }
+    .theme-slider::before {
+      content: '';
+      position: absolute; width: 22px; height: 22px;
+      left: 3px; top: 3px;
+      background: linear-gradient(135deg, #ffe066 0%, #ffcc00 100%);
+      border-radius: 50%;
+      transition: all .4s cubic-bezier(.34,1.56,.64,1);
+      box-shadow: 0 2px 6px rgba(255,180,0,.5);
+      z-index: 2;
+    }
+    .theme-slider::after {
+      content: '☀️'; position: absolute; right: 6px; top: 50%;
+      transform: translateY(-50%); font-size: 12px; opacity: .7;
+      transition: opacity .3s;
+    }
+    .theme-toggle input:checked + .theme-slider {
+      background: linear-gradient(135deg, #1a1a2e 0%, #2d2b55 100%);
+      box-shadow: inset 0 2px 6px rgba(0,0,0,.3);
+    }
+    .theme-toggle input:checked + .theme-slider::before {
+      transform: translateX(26px);
+      background: linear-gradient(135deg, #e8e8f0 0%, #c8c8dc 100%);
+      box-shadow: 0 2px 8px rgba(100,100,150,.5);
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    }
+    .theme-toggle input:checked + .theme-slider::after {
+      content: '🌙'; right: auto; left: 6px; opacity: .9;
+    }
+
+    /* ── LANGUAGE SWITCHER ── */
+    .lang-switcher {
+      display: flex; align-items: center;
+      background: var(--peach-blush);
+      border: 1px solid rgba(212,169,122,.3);
+      border-radius: 30px; padding: 3px; gap: 2px;
+      transition: background .4s, border-color .4s;
+    }
+    .lang-btn {
+      font-size: .7rem; font-weight: 500; letter-spacing: .1em;
+      text-transform: uppercase; color: var(--text-light);
+      background: transparent; border: none;
+      padding: 5px 10px; border-radius: 24px;
+      transition: all .25s cubic-bezier(.34,1.56,.64,1);
+      font-family: 'Jost', sans-serif;
+    }
+    .lang-btn.active {
+      background: var(--peach-deep); color: #fff;
+      box-shadow: 0 2px 10px rgba(244,169,127,.4);
+      transform: scale(1.05);
+    }
+    .lang-btn:not(.active):hover { color: var(--peach-deep); background: rgba(244,169,127,.1); }
+
+    /* ─── HERO ─── */
+    .page-hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      justify-content: center; align-items: center;
+      text-align: center;
+      padding: 120px 40px 80px;
+      background: linear-gradient(145deg, var(--peach-blush) 0%, var(--cream) 50%, var(--peach-light) 100%);
+      position: relative; overflow: hidden;
+      transition: background .4s;
+    }
+    .page-hero::before {
+      content: '';
+      position: absolute; width: 700px; height: 700px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,203,164,.4) 0%, transparent 70%);
+      top: -200px; right: -200px;
+      animation: spinSlow 20s linear infinite;
+    }
+    .page-hero::after {
+      content: '';
+      position: absolute; width: 500px; height: 500px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,232,214,.35) 0%, transparent 70%);
+      bottom: -150px; left: -150px;
+      animation: spinSlow 28s linear infinite reverse;
+    }
+    @keyframes spinSlow { to { transform: rotate(360deg); } }
+
+    .hero-tag {
+      font-size: .72rem; letter-spacing: .22em; text-transform: uppercase;
+      color: var(--peach-deep); display: inline-flex; align-items: center; gap: 10px;
+      margin-bottom: 22px;
+      opacity: 0; animation: fadeUp .8s .2s ease both;
+    }
+    .hero-tag::before { content:''; width:28px; height:1px; background:var(--peach-deep); }
+    h1.page-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.8rem, 6vw, 5rem); font-weight: 300; line-height: 1.1;
+      color: var(--text-dark);
+      opacity: 0; animation: fadeUp .9s .4s ease both;
+      transition: color .4s;
+    }
+    h1.page-title em { font-style: italic; color: var(--peach-deep); }
+    .page-sub {
+      max-width: 500px; margin: 20px auto 0;
+      font-size: .97rem; line-height: 1.75;
+      color: var(--text-mid); font-weight: 300;
+      opacity: 0; animation: fadeUp .9s .6s ease both;
+      transition: color .4s;
+    }
+
+    /* ─── SECTION COMMONS ─── */
+    .section-tag {
+      font-size: .7rem; letter-spacing: .22em; text-transform: uppercase;
+      color: var(--peach-deep); display: inline-flex; align-items: center; gap: 10px;
+      margin-bottom: 14px;
+    }
+    .section-tag::before { content:''; width:28px; height:1px; background:var(--peach-deep); }
+    h2.section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 3.5vw, 2.8rem); font-weight: 300; margin-bottom: 50px;
+      color: var(--text-dark); transition: color .4s;
+    }
+    h2.section-title em { font-style: italic; color: var(--peach-deep); }
+
+    /* ─── METHODS ─── */
+    .methods-section {
+      padding: 100px 80px;
+      background: var(--white);
+      transition: background .4s;
+    }
+    .methods-section .inner { max-width: 1100px; margin: 0 auto; }
+    .methods-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+    .method-card {
+      background: var(--method-card-bg);
+      border-radius: 24px; padding: 38px 32px;
+      border: 1px solid rgba(212,169,122,.15);
+      transition: transform .3s, box-shadow .3s, background .4s;
+      position: relative; overflow: hidden;
+    }
+    .method-card::before {
+      content: ''; position: absolute; bottom: -40px; right: -40px;
+      width: 120px; height: 120px; border-radius: 50%;
+      background: rgba(244,169,127,.1); transition: transform .4s;
+    }
+    .method-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(244,169,127,.18); }
+    .method-card:hover::before { transform: scale(2); }
+    .method-icon {
+      width: 56px; height: 56px; border-radius: 16px;
+      background: var(--peach-deep);
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-size: 1.4rem; margin-bottom: 20px;
+      box-shadow: 0 8px 20px rgba(244,169,127,.35);
+    }
+    .method-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem; font-weight: 500; margin-bottom: 10px;
+      color: var(--text-dark); transition: color .4s;
+    }
+    .method-card p { font-size: .85rem; color: var(--text-mid); line-height: 1.65; transition: color .4s; }
+    .method-card .method-action {
+      display: inline-flex; align-items: center; gap: 8px;
+      margin-top: 22px; font-size: .78rem; letter-spacing: .14em;
+      text-transform: uppercase; font-weight: 500;
+      color: var(--peach-deep); text-decoration: none;
+      border-bottom: 1px solid var(--peach); padding-bottom: 3px;
+      transition: gap .2s, border-color .2s;
+    }
+    .method-card .method-action:hover { gap: 14px; border-color: var(--peach-deep); }
+
+    /* ─── CALL SECTION ─── */
+    .call-section {
+      padding: 100px 80px;
+      background: linear-gradient(135deg, var(--cream) 0%, var(--peach-blush) 100%);
+      transition: background .4s;
+    }
+    .call-section .inner {
+      max-width: 860px; margin: 0 auto;
+      background: var(--white); border-radius: 32px;
+      padding: 60px; box-shadow: 0 20px 60px rgba(244,169,127,.12);
+      border: 1px solid rgba(212,169,122,.15);
+      transition: background .4s, border-color .4s;
+    }
+    .call-section .call-header { text-align: center; margin-bottom: 44px; }
+    .call-header .icon { font-size: 3rem; color: var(--peach-deep); margin-bottom: 16px; }
+    .call-form { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .call-form .full { grid-column: 1 / -1; }
+    .call-form input,
+    .call-form select,
+    .call-form textarea {
+      width: 100%;
+      background: var(--input-bg);
+      border: 1.5px solid var(--input-border);
+      border-radius: 14px; padding: 15px 20px;
+      font-family: 'Jost', sans-serif; font-size: .9rem;
+      color: var(--text-dark); outline: none;
+      transition: border .25s, box-shadow .25s, background .4s, color .4s;
+      appearance: none;
+    }
+    .call-form input:focus,
+    .call-form select:focus,
+    .call-form textarea:focus {
+      border-color: var(--peach-deep);
+      box-shadow: 0 0 0 4px rgba(244,169,127,.12);
+    }
+    .call-form input::placeholder,
+    .call-form textarea::placeholder { color: var(--text-light); }
+    .call-form select option { background: var(--cream); color: var(--text-dark); }
+    .call-form textarea { min-height: 120px; resize: none; }
+    .submit-btn {
+      grid-column: 1 / -1;
+      background: var(--peach-deep); color: #fff;
+      border: none; padding: 17px 40px; border-radius: 40px;
+      font-family: 'Jost', sans-serif; font-size: .83rem;
+      letter-spacing: .14em; text-transform: uppercase; font-weight: 500;
+      box-shadow: 0 8px 28px rgba(244,169,127,.3);
+      transition: background .25s, transform .2s, box-shadow .25s;
+      width: 100%;
+    }
+    .submit-btn:hover { background: var(--text-dark); transform: translateY(-2px); box-shadow: 0 14px 40px rgba(58,42,32,.18); }
+    #form-msg {
+      grid-column: 1/-1; text-align: center;
+      font-size: .88rem; color: var(--peach-deep); display: none; margin-top: 8px;
+    }
+
+    /* ─── FAQ ─── */
+    .faq-section {
+      padding: 100px 80px;
+      background: var(--faq-section-bg);
+      transition: background .4s;
+    }
+    .faq-section .inner { max-width: 760px; margin: 0 auto; }
+    .faq-section .section-header { margin-bottom: 40px; }
+    .faq-item { border-bottom: 1px solid rgba(212,169,122,.2); padding: 24px 0; }
+    .faq-q {
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem; font-weight: 500;
+      color: var(--text-dark);
+      cursor: pointer !important; user-select: none;
+      transition: color .2s;
+    }
+    .faq-q:hover { color: var(--peach-deep); }
+    .faq-q i { font-size: .8rem; color: var(--peach-deep); transition: transform .3s; }
+    .faq-q.open i { transform: rotate(45deg); }
+    .faq-a {
+      font-size: .88rem; line-height: 1.75; color: var(--text-mid);
+      max-height: 0; overflow: hidden;
+      transition: max-height .4s ease, padding .3s;
+    }
+    .faq-a.open { max-height: 200px; padding-top: 14px; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--footer-bg); color: rgba(255,255,255,.55);
+      padding: 48px 80px 32px;
+      display: flex; justify-content: space-between;
+      align-items: center; flex-wrap: wrap; gap: 20px;
+      transition: background .4s;
+    }
+    .footer-logo { font-family:'Cormorant Garamond',serif; font-size:1.8rem; font-weight:600; color:#fff; letter-spacing:.12em; text-decoration:none; }
+    .footer-logo span { color: var(--peach); }
+    .footer-copy { font-size: .78rem; }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ─── MOBILE ─── */
+    @media (max-width: 860px) {
+      nav { padding: 14px 20px; }
+      .nav-right { gap: 10px; }
+      .back-btn span { display: none; }
+      .lang-btn { padding: 4px 7px; font-size: .65rem; }
+      .page-hero { padding: 100px 24px 60px; }
+      .methods-section, .call-section, .faq-section { padding: 60px 24px; }
+      .call-form { grid-template-columns: 1fr; }
+      .call-form .full { grid-column: 1; }
+      .submit-btn { grid-column: 1; }
+      footer { padding: 36px 24px; }
+      .call-section .inner { padding: 36px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="cursor"></div>
+
+<!-- ─── NAV ─── -->
+<nav>
+  <a class="logo" href="index.html">S<span>AA</span></a>
+  <div class="nav-right">
+    <a class="back-btn" href="index.html">
+      <i class="fa-solid fa-arrow-left"></i>
+      <span data-i18n="back_btn">На главную</span>
+    </a>
+
+    <!-- Language Switcher -->
+    <div class="lang-switcher" id="langSwitcher">
+      <button class="lang-btn" data-lang="uz">UZB</button>
+      <button class="lang-btn active" data-lang="ru">РУС</button>
+      <button class="lang-btn" data-lang="en">ENG</button>
+    </div>
+
+    <!-- Theme Toggle -->
+    <label class="theme-toggle" title="Тема">
+      <input type="checkbox" id="themeToggle"/>
+      <span class="theme-slider"></span>
+    </label>
+  </div>
+</nav>
+
+<!-- ─── HERO ─── -->
+<section class="page-hero">
+  <div class="hero-tag" data-i18n="hero_tag">Свяжитесь с нами</div>
+  <h1 class="page-title" data-i18n="hero_title_html">Мы всегда<br>рядом <em>для вас</em></h1>
+  <p class="page-sub" data-i18n="hero_sub">
+    Выберите удобный способ связи — позвоните нам, напишите или запланируйте созвон. Мы ответим максимально быстро.
+  </p>
+</section>
+
+<!-- ─── METHODS ─── -->
+<section class="methods-section">
+  <div class="inner">
+    <div class="section-tag reveal" data-i18n="methods_tag">Способы связи</div>
+    <h2 class="section-title reveal" data-i18n="methods_title_html">Как нас <em>найти</em></h2>
+    <div class="methods-grid">
+      <div class="method-card reveal">
+        <div class="method-icon"><i class="fa-solid fa-phone"></i></div>
+        <h3 data-i18n="m1_title">Телефонный звонок</h3>
+        <p data-i18n="m1_desc">Позвоните напрямую по нашему номеру в рабочее время. Наши специалисты готовы ответить на ваши вопросы.</p>
+        <a href="tel:+998903802800" class="method-action" data-i18n="m1_btn">Позвонить <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+      <div class="method-card reveal">
+        <div class="method-icon"><i class="fa-brands fa-telegram"></i></div>
+        <h3 data-i18n="m2_title">Telegram</h3>
+        <p data-i18n="m2_desc">Напишите нам в Telegram для быстрой консультации или задайте вопрос о продукции.</p>
+        <a href="https://t.me/saa_official" class="method-action" data-i18n="m2_btn">Написать <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+      <div class="method-card reveal">
+        <div class="method-icon"><i class="fa-solid fa-envelope"></i></div>
+        <h3 data-i18n="m3_title">Электронная почта</h3>
+        <p data-i18n="m3_desc">Для официальных запросов, оптовых заявок и делового сотрудничества пишите на нашу почту.</p>
+        <a href="mailto:ismatanusher@gmail.com" class="method-action" data-i18n="m3_btn">Написать письмо <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CALL SCHEDULER ─── -->
+<section class="call-section">
+  <div class="inner reveal">
+    <div class="call-header">
+      <div class="icon"><i class="fa-solid fa-video"></i></div>
+      <div class="section-tag" style="justify-content:center;" data-i18n="call_tag">Онлайн-встреча</div>
+      <h2 class="section-title" style="text-align:center;" data-i18n="call_title_html">Запланировать <em>созвон</em></h2>
+      <p style="color:var(--text-mid);max-width:480px;margin:0 auto;line-height:1.7;font-size:.93rem;" data-i18n="call_desc">
+        Заполните форму и мы свяжемся с вами для подтверждения времени встречи. Созвон проходит в Zoom или Google Meet.
+      </p>
+    </div>
+    <div class="call-form">
+      <input type="text"  id="f-name"  data-i18n-placeholder="f_name"  placeholder="Ваше имя *"/>
+      <input type="tel"   id="f-phone" data-i18n-placeholder="f_phone" placeholder="Телефон или Telegram *"/>
+      <input type="email" id="f-email" data-i18n-placeholder="f_email" placeholder="Email (необязательно)" class="full"/>
+      <select id="f-topic">
+        <option value="" disabled selected data-i18n="f_topic_default">Тема созвона</option>
+        <option data-i18n="f_topic1">Вопрос о продукции</option>
+        <option data-i18n="f_topic2">Оптовые закупки</option>
+        <option data-i18n="f_topic3">Партнёрство</option>
+        <option data-i18n="f_topic4">Дистрибуция</option>
+        <option data-i18n="f_topic5">Другое</option>
+      </select>
+      <select id="f-time">
+        <option value="" disabled selected data-i18n="f_time_default">Удобное время</option>
+        <option data-i18n="f_time1">Утром (09:00 – 12:00)</option>
+        <option data-i18n="f_time2">Днём (12:00 – 16:00)</option>
+        <option data-i18n="f_time3">Вечером (16:00 – 19:00)</option>
+      </select>
+      <textarea id="f-msg" class="full" data-i18n-placeholder="f_msg" placeholder="Комментарий или дополнительная информация"></textarea>
+      <button class="submit-btn" id="submitBtn">
+        <i class="fa-solid fa-calendar-check"></i>&nbsp;
+        <span data-i18n="submit_btn">Запланировать созвон</span>
+      </button>
+      <div id="form-msg"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FAQ ─── -->
+<section class="faq-section">
+  <div class="inner">
+    <div class="section-header reveal">
+      <div class="section-tag" data-i18n="faq_tag">Частые вопросы</div>
+      <h2 class="section-title" data-i18n="faq_title_html">Ответы на <em>вопросы</em></h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item reveal">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span data-i18n="faq1_q">Как быстро вы отвечаете на запросы?</span>
+          <i class="fa-solid fa-plus"></i>
+        </div>
+        <div class="faq-a" data-i18n="faq1_a">Мы стараемся отвечать в течение нескольких часов в рабочее время. В Telegram ответ приходит быстрее всего.</div>
+      </div>
+      <div class="faq-item reveal">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span data-i18n="faq2_q">Возможно ли оптовое сотрудничество?</span>
+          <i class="fa-solid fa-plus"></i>
+        </div>
+        <div class="faq-a" data-i18n="faq2_a">Да, мы работаем с оптовыми покупателями и дистрибьюторами. Для обсуждения условий напишите нам на email или запланируйте созвон.</div>
+      </div>
+      <div class="faq-item reveal">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span data-i18n="faq3_q">Вы работаете только в Узбекистане?</span>
+          <i class="fa-solid fa-plus"></i>
+        </div>
+        <div class="faq-a" data-i18n="faq3_a">Основной рынок — Узбекистан, но мы открыты к обсуждению поставок и в другие регионы. Свяжитесь с нами для уточнения деталей.</div>
+      </div>
+      <div class="faq-item reveal">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span data-i18n="faq4_q">Есть ли сертификаты на продукцию?</span>
+          <i class="fa-solid fa-plus"></i>
+        </div>
+        <div class="faq-a" data-i18n="faq4_a">Вся наша продукция проходит обязательную сертификацию и соответствует действующим стандартам безопасности. Документы предоставляются по запросу.</div>
+      </div>
+      <div class="faq-item reveal">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span data-i18n="faq5_q">Как узнать состав конкретного продукта?</span>
+          <i class="fa-solid fa-plus"></i>
+        </div>
+        <div class="faq-a" data-i18n="faq5_a">Состав каждого продукта указан на упаковке и на нашем сайте. Если нужна подробная информация — напишите нам, и мы ответим на все вопросы.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <a class="footer-logo" href="index.html">S<span>AA</span></a>
+  <span class="footer-copy" data-i18n="footer_copy">© 2025 SAA. Все права защищены.</span>
+</footer>
+
+<script>
+  // ─── TRANSLATIONS ───
+  const i18n = {
+    ru: {
+      back_btn: "На главную",
+      hero_tag: "Свяжитесь с нами",
+      hero_title_html: "Мы всегда<br>рядом <em>для вас</em>",
+      hero_sub: "Выберите удобный способ связи — позвоните нам, напишите или запланируйте созвон. Мы ответим максимально быстро.",
+      methods_tag: "Способы связи",
+      methods_title_html: "Как нас <em>найти</em>",
+      m1_title: "Телефонный звонок",
+      m1_desc: "Позвоните напрямую по нашему номеру в рабочее время. Наши специалисты готовы ответить на ваши вопросы.",
+      m1_btn: "Позвонить",
+      m2_title: "Telegram",
+      m2_desc: "Напишите нам в Telegram для быстрой консультации или задайте вопрос о продукции.",
+      m2_btn: "Написать",
+      m3_title: "Электронная почта",
+      m3_desc: "Для официальных запросов, оптовых заявок и делового сотрудничества пишите на нашу почту.",
+      m3_btn: "Написать письмо",
+      call_tag: "Онлайн-встреча",
+      call_title_html: "Запланировать <em>созвон</em>",
+      call_desc: "Заполните форму и мы свяжемся с вами для подтверждения времени встречи. Созвон проходит в Zoom или Google Meet.",
+      f_name: "Ваше имя *", f_phone: "Телефон или Telegram *", f_email: "Email (необязательно)", f_msg: "Комментарий или дополнительная информация",
+      f_topic_default: "Тема созвона",
+      f_topic1: "Вопрос о продукции", f_topic2: "Оптовые закупки", f_topic3: "Партнёрство", f_topic4: "Дистрибуция", f_topic5: "Другое",
+      f_time_default: "Удобное время",
+      f_time1: "Утром (09:00 – 12:00)", f_time2: "Днём (12:00 – 16:00)", f_time3: "Вечером (16:00 – 19:00)",
+      submit_btn: "Запланировать созвон",
+      faq_tag: "Частые вопросы",
+      faq_title_html: "Ответы на <em>вопросы</em>",
+      faq1_q: "Как быстро вы отвечаете на запросы?",
+      faq1_a: "Мы стараемся отвечать в течение нескольких часов в рабочее время. В Telegram ответ приходит быстрее всего.",
+      faq2_q: "Возможно ли оптовое сотрудничество?",
+      faq2_a: "Да, мы работаем с оптовыми покупателями и дистрибьюторами. Для обсуждения условий напишите нам на email или запланируйте созвон.",
+      faq3_q: "Вы работаете только в Узбекистане?",
+      faq3_a: "Основной рынок — Узбекистан, но мы открыты к обсуждению поставок и в другие регионы.",
+      faq4_q: "Есть ли сертификаты на продукцию?",
+      faq4_a: "Вся наша продукция проходит обязательную сертификацию и соответствует действующим стандартам безопасности. Документы предоставляются по запросу.",
+      faq5_q: "Как узнать состав конкретного продукта?",
+      faq5_a: "Состав каждого продукта указан на упаковке и на нашем сайте. Если нужна подробная информация — напишите нам.",
+      footer_copy: "© 2025 SAA. Все права защищены.",
+      err_required: "⚠️ Пожалуйста, заполните имя и контакт.",
+      err_success: "✅ Заявка отправлена! Мы свяжемся с вами для подтверждения времени созвона."
+    },
+    uz: {
+      back_btn: "Bosh sahifa",
+      hero_tag: "Biz bilan bog\u02BClaning",
+      hero_title_html: "Biz doim<br>siz uchun <em>tayyormiz</em>",
+      hero_sub: "Qulay muloqot usulini tanlang \u2014 qo\u02BCng\u02BCiroq qiling, yozing yoki onlayn uchrashuv rejalashtiring. Biz imkon qadar tez javob beramiz.",
+      methods_tag: "Muloqot usullari",
+      methods_title_html: "Bizni qanday <em>topish mumkin</em>",
+      m1_title: "Telefon qo\u02BCng\u02BCirog\u02BCi",
+      m1_desc: "Ish vaqtida bevosita raqamimizga qo\u02BCng\u02BCiroq qiling. Mutaxassislarimiz savollaringizga javob berishga tayyor.",
+      m1_btn: "Qo\u02BCng\u02BCiroq qilish",
+      m2_title: "Telegram",
+      m2_desc: "Tezkor maslahat olish yoki mahsulot haqida savol berish uchun Telegramda yozing.",
+      m2_btn: "Yozish",
+      m3_title: "Elektron pochta",
+      m3_desc: "Rasmiy so\u02BCrovlar, ulgurji buyurtmalar va ishbilarmonlik hamkorligi uchun elektron pochtamizga yozing.",
+      m3_btn: "Xat yozish",
+      call_tag: "Onlayn uchrashuv",
+      call_title_html: "Onlayn <em>uchrashuvni</em> rejalashtirish",
+      call_desc: "Shaklni to\u02BCldirsangiz, uchrashuv vaqtini tasdiqlash uchun siz bilan bog\u02BClaning. Zoom yoki Google Meet orqali.",
+      f_name: "Ismingiz *", f_phone: "Telefon yoki Telegram *", f_email: "Email (ixtiyoriy)", f_msg: "Izoh yoki qo\u02BChimcha ma\u02BClumot",
+      f_topic_default: "Uchrashuv mavzusi",
+      f_topic1: "Mahsulot haqida savol", f_topic2: "Ulgurji xarid", f_topic3: "Hamkorlik", f_topic4: "Distribyutsiya", f_topic5: "Boshqa",
+      f_time_default: "Qulay vaqt",
+      f_time1: "Ertalab (09:00 \u2013 12:00)", f_time2: "Kunduz (12:00 \u2013 16:00)", f_time3: "Kechqurun (16:00 \u2013 19:00)",
+      submit_btn: "Uchrashuvni rejalashtirish",
+      faq_tag: "Ko\u02BCp so\u02BClinadigan savollar",
+      faq_title_html: "Savollarga <em>javoblar</em>",
+      faq1_q: "So\u02BCrovlarga qanchalik tez javob berasiz?",
+      faq1_a: "Ish vaqtida bir necha soat ichida javob berishga harakat qilamiz. Telegramda eng tez javob keladi.",
+      faq2_q: "Ulgurji hamkorlik mumkinmi?",
+      faq2_a: "Ha, biz ulgurji xaridorlar va distribyutorlar bilan ishlaymiz. Shartlarni muhokama qilish uchun email yozing yoki onlayn uchrashuv rejalashtiring.",
+      faq3_q: "Faqat O\u02BCzbekistonda ishlaysizmi?",
+      faq3_a: "Asosiy bozor \u2014 O\u02BCzbekiston, lekin boshqa mintaqalarga yetkazib berish imkoniyatini ko\u02BCrib chiqishga tayyormiz.",
+      faq4_q: "Mahsulotlarda sertifikatlar bormi?",
+      faq4_a: "Barcha mahsulotlarimiz majburiy sertifikatsiyadan o\u02BCtgan va amaldagi xavfsizlik standartlariga javob beradi. Hujjatlar so\u02BCrov bo\u02BCyicha taqdim etiladi.",
+      faq5_q: "Mahsulot tarkibini qanday bilish mumkin?",
+      faq5_a: "Har bir mahsulotning tarkibi qadoqda va saytimizda ko\u02BCrsatilgan. Batafsil ma\u02BClumot uchun yozing.",
+      footer_copy: "\u00A9 2025 SAA. Barcha huquqlar himoyalangan.",
+      err_required: "\u26A0\uFE0F Iltimos, ism va kontaktni to\u02BCldirsangiz.",
+      err_success: "\u2705 Ariza yuborildi! Uchrashuv vaqtini tasdiqlash uchun siz bilan bog\u02BClaning."
+    },
+    en: {
+      back_btn: "Back to Home",
+      hero_tag: "Contact Us",
+      hero_title_html: "We are always<br>here <em>for you</em>",
+      hero_sub: "Choose a convenient way to reach us — call, message, or schedule a video call. We will respond as quickly as possible.",
+      methods_tag: "Contact Methods",
+      methods_title_html: "How to <em>reach us</em>",
+      m1_title: "Phone Call",
+      m1_desc: "Call us directly during business hours. Our specialists are ready to answer your questions.",
+      m1_btn: "Call Now",
+      m2_title: "Telegram",
+      m2_desc: "Message us on Telegram for a quick consultation or to ask about our products.",
+      m2_btn: "Message Us",
+      m3_title: "Email",
+      m3_desc: "For official inquiries, wholesale orders, and business partnerships, write to our email.",
+      m3_btn: "Send Email",
+      call_tag: "Online Meeting",
+      call_title_html: "Schedule a <em>Call</em>",
+      call_desc: "Fill out the form and we will contact you to confirm the meeting time. Calls take place via Zoom or Google Meet.",
+      f_name: "Your name *", f_phone: "Phone or Telegram *", f_email: "Email (optional)", f_msg: "Comment or additional information",
+      f_topic_default: "Call topic",
+      f_topic1: "Product inquiry", f_topic2: "Wholesale purchase", f_topic3: "Partnership", f_topic4: "Distribution", f_topic5: "Other",
+      f_time_default: "Preferred time",
+      f_time1: "Morning (09:00 – 12:00)", f_time2: "Afternoon (12:00 – 16:00)", f_time3: "Evening (16:00 – 19:00)",
+      submit_btn: "Schedule a Call",
+      faq_tag: "FAQ",
+      faq_title_html: "Answers to <em>Questions</em>",
+      faq1_q: "How quickly do you respond to inquiries?",
+      faq1_a: "We try to respond within a few hours during business hours. Telegram is the fastest way to reach us.",
+      faq2_q: "Is wholesale cooperation possible?",
+      faq2_a: "Yes, we work with wholesale buyers and distributors. To discuss terms, email us or schedule a call.",
+      faq3_q: "Do you only operate in Uzbekistan?",
+      faq3_a: "Our main market is Uzbekistan, but we are open to discussing deliveries to other regions.",
+      faq4_q: "Do your products have certificates?",
+      faq4_a: "All our products are certified and comply with current safety standards. Documents are available upon request.",
+      faq5_q: "How can I find out the ingredients of a specific product?",
+      faq5_a: "Each product's ingredients are listed on the packaging and our website. For more detail, write to us.",
+      footer_copy: "© 2025 SAA. All rights reserved.",
+      err_required: "⚠️ Please fill in your name and contact.",
+      err_success: "✅ Request sent! We will contact you to confirm the meeting time."
+    }
+  };
+
+  let currentLang = 'ru';
+
+  function applyLang(lang) {
+    currentLang = lang;
+    const t = i18n[lang];
+    document.documentElement.setAttribute('lang', lang);
+
+    // Text / HTML nodes
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      if (t[key] === undefined) return;
+      if (key.endsWith('_html')) {
+        el.innerHTML = t[key];
+      } else {
+        el.textContent = t[key];
+      }
+    });
+
+    // Placeholders
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+      const key = el.getAttribute('data-i18n-placeholder');
+      if (t[key] !== undefined) el.placeholder = t[key];
+    });
+
+    // Select <option> elements with data-i18n
+    document.querySelectorAll('option[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      if (t[key] !== undefined) el.textContent = t[key];
+    });
+
+    // Active lang button
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.lang === lang);
+    });
+
+    try { localStorage.setItem('saa_lang', lang); } catch(e) {}
+  }
+
+  // ─── THEME ───
+  function applyTheme(dark) {
+    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+    try { localStorage.setItem('saa_theme', dark ? 'dark' : 'light'); } catch(e) {}
+  }
+
+  const themeToggle = document.getElementById('themeToggle');
+  themeToggle.addEventListener('change', () => applyTheme(themeToggle.checked));
+
+  // ─── RESTORE SAVED PREFERENCES ───
+  try {
+    const savedTheme = localStorage.getItem('saa_theme');
+    if (savedTheme === 'dark') { themeToggle.checked = true; applyTheme(true); }
+  } catch(e) {}
+
+  try {
+    const savedLang = localStorage.getItem('saa_lang');
+    if (savedLang && i18n[savedLang]) applyLang(savedLang);
+  } catch(e) {}
+
+  // ─── LANGUAGE BUTTONS ───
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.addEventListener('click', () => applyLang(btn.dataset.lang));
+  });
+
+  // ─── CUSTOM CURSOR ───
+  const cursor = document.getElementById('cursor');
+  document.addEventListener('mousemove', e => {
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top  = e.clientY + 'px';
+  });
+  document.querySelectorAll('a,button,input,select,textarea,.faq-q,label').forEach(el => {
+    el.addEventListener('mouseenter', () => cursor.classList.add('big'));
+    el.addEventListener('mouseleave', () => cursor.classList.remove('big'));
+  });
+
+  // ─── SCROLL REVEAL ───
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: .12 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+  // ─── FAQ TOGGLE ───
+  function toggleFaq(el) {
+    el.classList.toggle('open');
+    el.nextElementSibling.classList.toggle('open');
+  }
+
+  // ═══════════════════════════════════════════════
+  //  ⚙️  TELEGRAM CONFIG — заполните ваши данные
+  // ═══════════════════════════════════════════════
+  const TG = {
+    botToken: '8690646314:AAFfj-qXImJFSNg3SnaNQCnZna3SwXsH06M', // ← токен бота
+    chatId:   '8500978442'                                         // ← chat id (строка или число)
+  };
+  // ═══════════════════════════════════════════════
+
+  async function sendToTelegram(fields) {
+    if (!TG.botToken || !TG.chatId) {
+      console.error('Telegram: botToken или chatId не заданы');
+      return false;
+    }
+
+    const now = new Date().toLocaleString('ru-RU', {
+      timeZone: 'Asia/Tashkent',
+      day: '2-digit', month: '2-digit', year: 'numeric',
+      hour: '2-digit', minute: '2-digit'
+    });
+
+    const text =
+      '\uD83D\uDCC5 <b>Новая заявка на созвон — SAA</b>\n' +
+      '\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n' +
+      '\uD83D\uDC64 <b>Имя:</b> '      + (fields.name    || '\u2014') + '\n' +
+      '\uD83D\uDCDE <b>Контакт:</b> '  + (fields.phone   || '\u2014') + '\n' +
+      '\uD83D\uDCE7 <b>Email:</b> '    + (fields.email   || '\u2014') + '\n' +
+      '\uD83D\uDCCB <b>Тема:</b> '     + (fields.topic   || '\u2014') + '\n' +
+      '\u23F0 <b>Время:</b> '          + (fields.time    || '\u2014') + '\n' +
+      '\uD83D\uDCAC <b>Комментарий:</b> ' + (fields.comment || '\u2014') + '\n' +
+      '\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n' +
+      '\uD83D\uDD52 <b>Отправлено:</b> ' + now + '\n' +
+      '#\u0437\u0430\u044F\u0432\u043A\u0430_\u0441\u043E\u0437\u0432\u043E\u043D';
+
+    try {
+      const res = await fetch(
+        'https://api.telegram.org/bot' + TG.botToken + '/sendMessage',
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            chat_id:                  TG.chatId,
+            text:                     text,
+            parse_mode:               'HTML',
+            disable_web_page_preview: true
+          })
+        }
+      );
+      const data = await res.json();
+      if (data.ok) return true;
+      console.error('Telegram API error:', data.description);
+      return false;
+    } catch (err) {
+      console.error('Telegram network error:', err);
+      return false;
+    }
+  }
+
+  // ─── FORM SUBMIT ───
+  document.getElementById('submitBtn').addEventListener('click', async function () {
+    const t       = i18n[currentLang];
+    const name    = document.getElementById('f-name').value.trim();
+    const phone   = document.getElementById('f-phone').value.trim();
+    const email   = document.getElementById('f-email').value.trim();
+    const topic   = document.getElementById('f-topic');
+    const time    = document.getElementById('f-time');
+    const comment = document.getElementById('f-msg').value.trim();
+    const msgEl   = document.getElementById('form-msg');
+    const btn     = document.getElementById('submitBtn');
+
+    msgEl.style.display = 'block';
+
+    // Валидация
+    if (!name || !phone) {
+      msgEl.textContent = t.err_required;
+      msgEl.style.color = '#c0392b';
+      return;
+    }
+
+    // Блокируем кнопку во время отправки
+    const origHTML    = btn.innerHTML;
+    btn.disabled      = true;
+    btn.style.opacity = '0.7';
+    btn.innerHTML     = '<i class="fa-solid fa-spinner fa-spin"></i>&nbsp; ' + (currentLang === 'uz' ? 'Yuborilmoqda...' : currentLang === 'en' ? 'Sending...' : 'Отправка...');
+    msgEl.textContent = '';
+
+    const ok = await sendToTelegram({
+      name,
+      phone,
+      email,
+      topic:   topic.options[topic.selectedIndex]?.text || '',
+      time:    time.options[time.selectedIndex]?.text   || '',
+      comment
+    });
+
+    btn.disabled      = false;
+    btn.style.opacity = '1';
+    btn.innerHTML     = origHTML;
+
+    if (ok) {
+      msgEl.textContent = t.err_success;
+      msgEl.style.color = 'var(--peach-deep)';
+      // Очищаем форму
+      ['f-name','f-phone','f-email','f-msg'].forEach(id => {
+        document.getElementById(id).value = '';
+      });
+      document.getElementById('f-topic').selectedIndex = 0;
+      document.getElementById('f-time').selectedIndex  = 0;
+    } else {
+      msgEl.textContent = currentLang === 'uz'
+        ? '\u26A0\uFE0F Yuborishda xatolik. Keyinroq urinib ko\u02BCring.'
+        : currentLang === 'en'
+        ? '\u26A0\uFE0F Failed to send. Please try again later.'
+        : '\u26A0\uFE0F Не удалось отправить. Попробуйте позже.';
+      msgEl.style.color = '#c0392b';
+    }
+  });
+</script>
+</body>
+</html>
